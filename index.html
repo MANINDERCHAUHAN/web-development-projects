@@ -1,0 +1,943 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manik Store | CBSE Bookstore</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101010;
+    color: white;
+}
+
+/* GOLDEN LEAVES CANVAS */
+#leafCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 20;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 230px;
+    height: 100vh;
+    background: #171717;
+    border-right: 1px solid #b58b28;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 25px 18px;
+    z-index: 30;
+}
+
+.logo {
+    color: #e5bd54;
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.logo-sub {
+    color: #aaa;
+    font-size: 12px;
+    margin-bottom: 35px;
+}
+
+.sidebar h3 {
+    color: #d7b34f;
+    margin: 22px 0 12px;
+    font-size: 13px;
+}
+
+.sidebar a {
+    display: block;
+    text-decoration: none;
+    color: #ddd;
+    padding: 12px;
+    margin: 5px 0;
+    border-radius: 7px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #b58b28;
+    color: #111;
+    transform: translateX(5px);
+}
+
+/* MAIN CONTENT */
+.main {
+    margin-left: 230px;
+    padding: 30px;
+    min-height: 100vh;
+}
+
+header {
+    background: linear-gradient(120deg, #252525, #111);
+    padding: 55px 25px;
+    border-radius: 15px;
+    border: 1px solid #8d6b20;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 42px;
+    color: #e8c45c;
+    margin-bottom: 15px;
+}
+
+header p {
+    color: #ccc;
+    line-height: 1.7;
+}
+
+.gold {
+    color: #e8c45c;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.section-title {
+    color: #e8c45c;
+    margin: 25px 0 15px;
+    font-size: 26px;
+}
+
+.info-box {
+    background: #1b1b1b;
+    border: 1px solid #444;
+    padding: 25px;
+    border-radius: 12px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+}
+
+.info-card {
+    background: #1b1b1b;
+    border: 1px solid #555;
+    padding: 22px;
+    border-radius: 12px;
+}
+
+.info-card h3 {
+    color: #e8c45c;
+    margin-bottom: 10px;
+}
+
+/* SEARCH */
+.search-box {
+    width: 100%;
+    padding: 14px;
+    margin: 18px 0 25px;
+    border: 1px solid #c49a32;
+    border-radius: 8px;
+    background: #202020;
+    color: white;
+    outline: none;
+    font-size: 15px;
+}
+
+/* BOOK GRID */
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 22px;
+}
+
+.book-card {
+    background: #1c1c1c;
+    border: 1px solid #444;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.book-card:hover {
+    transform: translateY(-7px);
+    border-color: #e8c45c;
+    box-shadow: 0 8px 25px #000;
+}
+
+.book-cover {
+    height: 190px;
+    border-radius: 7px;
+    margin-bottom: 14px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #d4b45b;
+    box-shadow: 4px 5px 10px #000;
+    background: linear-gradient(145deg, #173c50, #071a25);
+}
+
+.book-cover span {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.book-cover strong {
+    font-size: 18px;
+    color: #ffe6a0;
+}
+
+.book-cover small {
+    margin-top: 10px;
+    color: #ddd;
+}
+
+.book-card h3 {
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+.book-card p {
+    color: #aaa;
+    font-size: 13px;
+}
+
+.price {
+    color: #e8c45c;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.buy-btn {
+    background: #c49a32;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    margin-top: 5px;
+}
+
+.buy-btn:hover {
+    background: #e8c45c;
+}
+
+/* STREAM BUTTONS */
+.stream-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.stream-buttons button {
+    padding: 11px 18px;
+    border: 1px solid #c49a32;
+    background: #222;
+    color: white;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.stream-buttons button.active,
+.stream-buttons button:hover {
+    background: #c49a32;
+    color: #111;
+}
+
+/* ORDER MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-content {
+    background: #202020;
+    border: 1px solid #d4ad4b;
+    border-radius: 12px;
+    padding: 25px;
+    width: 100%;
+    max-width: 450px;
+    position: relative;
+}
+
+.modal-content h2 {
+    color: #e8c45c;
+    margin-bottom: 15px;
+}
+
+.modal-content input,
+.modal-content textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 9px 0;
+    background: #111;
+    border: 1px solid #555;
+    color: white;
+    border-radius: 6px;
+}
+
+.modal-content textarea {
+    resize: vertical;
+}
+
+.close {
+    position: absolute;
+    top: 12px;
+    right: 17px;
+    font-size: 25px;
+    cursor: pointer;
+    color: white;
+}
+
+.selected-book {
+    color: #e8c45c;
+    margin-bottom: 10px;
+}
+
+footer {
+    margin-top: 50px;
+    padding: 25px;
+    text-align: center;
+    background: #191919;
+    border-top: 1px solid #8d6b20;
+    color: #aaa;
+    line-height: 1.8;
+}
+
+footer strong {
+    color: #e8c45c;
+}
+
+@media(max-width: 750px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        border-right: none;
+        border-bottom: 1px solid #b58b28;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        padding: 9px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="leafCanvas"></canvas>
+
+<!-- SIDEBAR NAVIGATION -->
+<div class="sidebar">
+
+    <div class="logo">Manik Store</div>
+    <div class="logo-sub">CBSE BOOKSTORE</div>
+
+    <a class="active" onclick="showPage('about', this)">About Us</a>
+
+    <h3>OUR CLASSES</h3>
+
+    <a onclick="showPage('class9', this)">Class 9</a>
+    <a onclick="showPage('class10', this)">Class 10</a>
+    <a onclick="showPage('class11', this)">Class 11</a>
+    <a onclick="showPage('class12', this)">Class 12</a>
+
+</div>
+
+<!-- MAIN AREA -->
+<div class="main">
+
+    <!-- ABOUT PAGE -->
+    <section id="about" class="page active">
+
+        <header>
+            <h1>Manik Store</h1>
+            <p>
+                Your trusted destination for CBSE books.<br>
+                Find your books, explore your subjects and order easily.
+            </p>
+        </header>
+
+        <h2 class="section-title">Welcome to Manik Store</h2>
+
+        <div class="info-box">
+            Manik Store is an online bookstore designed for CBSE
+            students of Classes 9th, 10th, 11th and 12th.
+
+            <br><br>
+
+            Here students can explore books according to their class
+            and subjects. Students of Classes 11th and 12th can also
+            find books according to their selected stream.
+
+            <br><br>
+
+            Our aim is to make finding and ordering school books
+            simple, convenient and affordable.
+        </div>
+
+        <div class="info-grid">
+
+            <div class="info-card">
+                <h3>Class 9 & 10</h3>
+                <p>Explore subject-wise books for secondary classes.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>Class 11 & 12</h3>
+                <p>Find books for Medical, Non-Medical, Commerce and Arts.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>Easy Ordering</h3>
+                <p>Select a book and submit your order through WhatsApp.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>Affordable Prices</h3>
+                <p>Explore sample prices and contact us for availability.</p>
+            </div>
+
+        </div>
+
+        <h2 class="section-title">How to Order?</h2>
+
+        <div class="info-box">
+            1. Select your class from the navigation bar.<br>
+            2. Search for your required subject or book.<br>
+            3. Click on the book you want to order.<br>
+            4. Fill in your details and delivery address.<br>
+            5. Submit your order through WhatsApp.
+        </div>
+
+    </section>
+
+    <!-- CLASS 9 -->
+    <section id="class9" class="page">
+
+        <header>
+            <h1>CBSE Class 9</h1>
+            <p>Explore books for all major Class 9 subjects.</p>
+        </header>
+
+        <h2 class="section-title">Class 9 Books</h2>
+
+        <input class="search-box" id="search9"
+        placeholder="Search books or subjects..."
+        oninput="renderBooks(9)">
+
+        <div class="book-grid" id="books9"></div>
+
+    </section>
+
+    <!-- CLASS 10 -->
+    <section id="class10" class="page">
+
+        <header>
+            <h1>CBSE Class 10</h1>
+            <p>Find your Class 10 books in one place.</p>
+        </header>
+
+        <h2 class="section-title">Class 10 Books</h2>
+
+        <input class="search-box" id="search10"
+        placeholder="Search books or subjects..."
+        oninput="renderBooks(10)">
+
+        <div class="book-grid" id="books10"></div>
+
+    </section>
+
+    <!-- CLASS 11 -->
+    <section id="class11" class="page">
+
+        <header>
+            <h1>CBSE Class 11</h1>
+            <p>Select your stream and explore the available books.</p>
+        </header>
+
+        <h2 class="section-title">Select Your Stream</h2>
+
+        <div class="stream-buttons" id="buttons11">
+            <button class="active" onclick="setStream(11,'All',this)">All</button>
+            <button onclick="setStream(11,'Medical',this)">Medical</button>
+            <button onclick="setStream(11,'Non-Medical',this)">Non-Medical</button>
+            <button onclick="setStream(11,'Commerce',this)">Commerce</button>
+            <button onclick="setStream(11,'Arts',this)">Arts</button>
+        </div>
+
+        <input class="search-box" id="search11"
+        placeholder="Search books or subjects..."
+        oninput="renderBooks(11)">
+
+        <div class="book-grid" id="books11"></div>
+
+    </section>
+
+    <!-- CLASS 12 -->
+    <section id="class12" class="page">
+
+        <header>
+            <h1>CBSE Class 12</h1>
+            <p>Choose your stream to find your required books.</p>
+        </header>
+
+        <h2 class="section-title">Select Your Stream</h2>
+
+        <div class="stream-buttons" id="buttons12">
+            <button class="active" onclick="setStream(12,'All',this)">All</button>
+            <button onclick="setStream(12,'Medical',this)">Medical</button>
+            <button onclick="setStream(12,'Non-Medical',this)">Non-Medical</button>
+            <button onclick="setStream(12,'Commerce',this)">Commerce</button>
+            <button onclick="setStream(12,'Arts',this)">Arts</button>
+        </div>
+
+        <input class="search-box" id="search12"
+        placeholder="Search books or subjects..."
+        oninput="renderBooks(12)">
+
+        <div class="book-grid" id="books12"></div>
+
+    </section>
+
+    <footer>
+        <strong>Manik Store</strong><br>
+        A CBSE Bookstore for Classes 9–12<br>
+        Website by Maninder Chauhan<br>
+        Email: maninderofficial48@gmail.com
+    </footer>
+
+</div>
+
+<!-- ORDER FORM -->
+<div class="modal" id="orderModal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeOrder()">&times;</span>
+
+        <h2>Book Order Form</h2>
+
+        <p class="selected-book" id="selectedBook"></p>
+
+        <form onsubmit="sendOrder(event)">
+
+            <input type="text" id="studentName"
+            placeholder="Student Name" required>
+
+            <input type="text" id="studentClass"
+            placeholder="Class" readonly required>
+
+            <input type="tel" id="studentPhone"
+            placeholder="Your Contact Number" required>
+
+            <textarea id="studentAddress"
+            placeholder="Complete Delivery Address"
+            rows="4" required></textarea>
+
+            <button class="buy-btn" type="submit">
+                Order on WhatsApp
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+/* PAGE NAVIGATION */
+
+function showPage(pageId, clickedLink) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    document.querySelectorAll(".sidebar a").forEach(link => {
+        link.classList.remove("active");
+    });
+
+    if (clickedLink) {
+        clickedLink.classList.add("active");
+    }
+}
+
+/* BOOK DATA */
+
+const books = {
+
+9: [
+["Mathematics","Mathematics","180"],
+["Science","Science","200"],
+["English","English Language","150"],
+["Hindi","Hindi","140"],
+["Social Science","History & Geography","190"],
+["Information Technology","IT","160"],
+["Computer Applications","Computer","170"],
+["English Grammar","Grammar","120"],
+["Hindi Grammar","Grammar","120"],
+["English Reader","Literature","130"],
+["Beehive","English","180"],
+["Moments","English","150"],
+["Democratic Politics","Political Science","170"],
+["Economics","Economics","150"],
+["Contemporary India","Geography","170"],
+["India and the Contemporary World","History","180"],
+["Mathematics Practice Book","Mathematics","130"],
+["Science Practical Book","Science","140"],
+["General Knowledge","GK","110"],
+["Drawing Book","Art","100"]
+],
+
+10: [
+["Mathematics","Mathematics","200"],
+["Science","Science","220"],
+["English","English Language","160"],
+["Hindi","Hindi","150"],
+["Social Science","Social Science","200"],
+["Information Technology","IT","170"],
+["Computer Applications","Computer","180"],
+["English Grammar","Grammar","130"],
+["Hindi Grammar","Grammar","130"],
+["English Reader","Literature","140"],
+["First Flight","English","180"],
+["Footprints Without Feet","English","160"],
+["Democratic Politics","Political Science","180"],
+["Understanding Economic Development","Economics","170"],
+["Contemporary India","Geography","180"],
+["India and the Contemporary World","History","190"],
+["Mathematics Practice Book","Mathematics","150"],
+["Science Practical Book","Science","150"],
+["Sample Papers","Practice","140"],
+["Question Bank","Practice","160"]
+],
+
+11: [
+["Physics","Non-Medical","220"],
+["Chemistry","Medical","220"],
+["Biology","Medical","210"],
+["Mathematics","Non-Medical","200"],
+["English Core","Common","170"],
+["Accountancy","Commerce","210"],
+["Business Studies","Commerce","190"],
+["Economics","Commerce","190"],
+["Political Science","Arts","180"],
+["History","Arts","190"],
+["Geography","Arts","190"],
+["Psychology","Arts","180"],
+["Physical Education","Common","160"],
+["Computer Science","Non-Medical","200"],
+["Informatics Practices","Non-Medical","190"],
+["Sociology","Arts","180"]
+],
+
+12: [
+["Physics","Non-Medical","240"],
+["Chemistry","Medical","230"],
+["Biology","Medical","220"],
+["Mathematics","Non-Medical","220"],
+["English Core","Common","180"],
+["Accountancy","Commerce","220"],
+["Business Studies","Commerce","200"],
+["Economics","Commerce","200"],
+["Political Science","Arts","190"],
+["History","Arts","200"],
+["Geography","Arts","200"],
+["Psychology","Arts","190"],
+["Physical Education","Common","170"],
+["Computer Science","Non-Medical","210"],
+["Informatics Practices","Non-Medical","200"],
+["Sociology","Arts","190"]
+]
+
+};
+
+let selectedStreams = {
+    11: "All",
+    12: "All"
+};
+
+/* DISPLAY BOOKS */
+
+function renderBooks(classNo) {
+
+    const container = document.getElementById("books" + classNo);
+    const searchInput = document.getElementById("search" + classNo);
+
+    const search = searchInput ? searchInput.value.toLowerCase() : "";
+
+    let list = books[classNo];
+
+    if (classNo === 11 || classNo === 12) {
+
+        const stream = selectedStreams[classNo];
+
+        list = list.filter(book => {
+            return stream === "All" ||
+            book[1] === stream ||
+            book[1] === "Common";
+        });
+    }
+
+    list = list.filter(book => {
+        return book[0].toLowerCase().includes(search) ||
+               book[1].toLowerCase().includes(search);
+    });
+
+    container.innerHTML = "";
+
+    if (list.length === 0) {
+        container.innerHTML = "<p>No books found. Try another search.</p>";
+        return;
+    }
+
+    list.forEach(book => {
+
+        const card = document.createElement("div");
+        card.className = "book-card";
+
+        card.innerHTML = `
+            <div class="book-cover">
+                <span>📚</span>
+                <strong>${book[0]}</strong>
+                <small>CBSE CLASS ${classNo}</small>
+            </div>
+
+            <h3>${book[0]}</h3>
+            <p>${book[1]}</p>
+            <div class="price">₹${book[2]}</div>
+
+            <button class="buy-btn">Select Book</button>
+        `;
+
+        card.querySelector("button").addEventListener("click", () => {
+            openOrder(book[0], classNo, book[2]);
+        });
+
+        container.appendChild(card);
+
+    });
+}
+
+/* STREAM FILTER */
+
+function setStream(classNo, stream, button) {
+
+    selectedStreams[classNo] = stream;
+
+    document.querySelectorAll("#buttons" + classNo + " button")
+    .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    renderBooks(classNo);
+}
+
+/* ORDER FORM */
+
+let currentBook = "";
+let currentPrice = "";
+
+function openOrder(bookName, classNo, price) {
+
+    currentBook = bookName;
+    currentPrice = price;
+
+    document.getElementById("selectedBook").innerText =
+    "Selected Book: " + bookName + " | ₹" + price;
+
+    document.getElementById("studentClass").value =
+    "Class " + classNo;
+
+    document.getElementById("orderModal").style.display = "flex";
+}
+
+function closeOrder() {
+    document.getElementById("orderModal").style.display = "none";
+}
+
+function sendOrder(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("studentName").value;
+    const studentClass = document.getElementById("studentClass").value;
+    const phone = document.getElementById("studentPhone").value;
+    const address = document.getElementById("studentAddress").value;
+
+    const message =
+    "Hello SilverLeaf Books! I want to order a book.%0A%0A" +
+    "Student Name: " + encodeURIComponent(name) + "%0A" +
+    "Class: " + encodeURIComponent(studentClass) + "%0A" +
+    "Book: " + encodeURIComponent(currentBook) + "%0A" +
+    "Price: Rs. " + encodeURIComponent(currentPrice) + "%0A" +
+    "Contact Number: " + encodeURIComponent(phone) + "%0A" +
+    "Delivery Address: " + encodeURIComponent(address);
+
+    const whatsappNumber = "919416894203";
+
+    const whatsappURL =
+    "https://wa.me/" + whatsappNumber + "?text=" + message;
+
+    window.open(whatsappURL, "_blank");
+
+    closeOrder();
+}
+
+/* INITIAL BOOK DISPLAY */
+
+renderBooks(9);
+renderBooks(10);
+renderBooks(11);
+renderBooks(12);
+
+
+/* GOLDEN FALLING LEAVES ANIMATION */
+
+const canvas = document.getElementById("leafCanvas");
+const ctx = canvas.getContext("2d");
+
+let leaves = [];
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+function createLeaf() {
+
+    return {
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height,
+        size: Math.random() * 12 + 8,
+        speed: Math.random() * 1.5 + 0.7,
+        swing: Math.random() * 2 + 1,
+        angle: Math.random() * Math.PI * 2,
+        rotation: Math.random() * 0.04 - 0.02,
+        color: ["#d4a72c", "#f0c75e", "#b8860b", "#ffdf75"]
+        [Math.floor(Math.random() * 4)]
+    };
+}
+
+for (let i = 0; i < 45; i++) {
+    leaves.push(createLeaf());
+}
+
+function drawLeaf(leaf) {
+
+    ctx.save();
+
+    ctx.translate(leaf.x, leaf.y);
+    ctx.rotate(leaf.angle);
+
+    ctx.fillStyle = leaf.color;
+    ctx.beginPath();
+
+    ctx.moveTo(0, -leaf.size);
+
+    ctx.quadraticCurveTo(
+        leaf.size * 1.2,
+        -leaf.size * 0.5,
+        0,
+        leaf.size
+    );
+
+    ctx.quadraticCurveTo(
+        -leaf.size * 1.2,
+        -leaf.size * 0.5,
+        0,
+        -leaf.size
+    );
+
+    ctx.fill();
+
+    ctx.strokeStyle = "#fff0ad";
+    ctx.lineWidth = 0.8;
+
+    ctx.beginPath();
+    ctx.moveTo(0, -leaf.size * 0.8);
+    ctx.lineTo(0, leaf.size * 0.8);
+    ctx.stroke();
+
+    ctx.restore();
+}
+
+function animateLeaves() {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    leaves.forEach(leaf => {
+
+        drawLeaf(leaf);
+
+        leaf.y += leaf.speed;
+        leaf.x += Math.sin(leaf.y * 0.015) * leaf.swing;
+        leaf.angle += leaf.rotation;
+
+        if (leaf.y > canvas.height + 20) {
+            leaf.y = -20;
+            leaf.x = Math.random() * canvas.width;
+        }
+
+    });
+
+    requestAnimationFrame(animateLeaves);
+}
+
+animateLeaves();
+
+</script>
+
+</body>
+</html>
